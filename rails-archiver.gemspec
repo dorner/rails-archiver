@@ -14,5 +14,6 @@ Gem::Specification.new do |s|
 
   s.add_dependency 'rails', '>= 3.0'
   s.add_development_dependency 'aws-sdk-s3', '~> 1.13'
+  s.add_development_dependency 'rspec', '~> 3.0'
 
 end

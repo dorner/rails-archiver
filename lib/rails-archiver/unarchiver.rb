@@ -160,6 +160,10 @@ module RailsArchiver
         end
       end
       model.class.reflect_on_all_associations(:belongs_to).each do |assoc|
+        # A polymorphic parent has no single class to look up. The type and id columns
+        # in attrs already point at the right record.
+        next if assoc.polymorphic?
+
         if attrs[assoc.foreign_key].present?
           record = assoc.klass.find_by(assoc.association_primary_key => attrs[assoc.foreign_key])
           attrs[assoc.name] = record if record
